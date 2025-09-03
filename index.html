@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Fuerza Invisible - Aplicación de Manifestación</title>
+    <meta name="description" content="Aplicación práctica para integrar las enseñanzas del video 'La Fuerza Invisible que Dirige tu Vida'">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-symbol">⚡</div>
+                    <h1 class="logo-text">La Fuerza Invisible</h1>
+                </div>
+                <nav class="nav-tabs">
+                    <button class="nav-tab active" data-tab="dashboard">Dashboard</button>
+                    <button class="nav-tab" data-tab="llaves">3 Llaves</button>
+                    <button class="nav-tab" data-tab="activacion">Activación</button>
+                    <button class="nav-tab" data-tab="frecuencias">Frecuencias</button>
+                    <button class="nav-tab" data-tab="diario">Diario</button>
+                    <button class="nav-tab" data-tab="recursos">Recursos</button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Dashboard -->
+        <section class="tab-content active" id="dashboard">
+            <div class="container">
+                <div class="welcome-panel">
+                    <h2>Bienvenido a tu Transformación</h2>
+                    <p>Conecta con la fuerza invisible que dirige tu vida</p>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="progress-card">
+                        <h3>Progreso General</h3>
+                        <div class="progress-stats">
+                            <div class="stat">
+                                <span class="stat-number" id="diasConsecutivos">0</span>
+                                <span class="stat-label">Días Consecutivos</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-number" id="sesionesCompletadas">0</span>
+                                <span class="stat-label">Sesiones Completadas</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-number" id="manifestaciones">0</span>
+                                <span class="stat-label">Manifestaciones</span>
+                            </div>
+                        </div>
+                        <div class="frequency-indicator">
+                            <div class="frequency-label">Estado Actual:</div>
+                            <div class="frequency-display" id="frequencyDisplay">Beta - 20Hz</div>
+                            <div class="frequency-bar">
+                                <div class="frequency-level" id="frequencyLevel"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="quick-access">
+                        <h3>Acceso Rápido - Las 3 Llaves Maestras</h3>
+                        <div class="quick-buttons">
+                            <button class="quick-btn" data-action="coherencia">
+                                <div class="quick-icon">💛</div>
+                                <div class="quick-text">
+                                    <div class="quick-title">Coherencia Cardíaca</div>
+                                    <div class="quick-subtitle">Respiración 5-5</div>
+                                </div>
+                            </button>
+                            <button class="quick-btn" data-action="visualizacion">
+                                <div class="quick-icon">✨</div>
+                                <div class="quick-text">
+                                    <div class="quick-title">Visualización Cuántica</div>
+                                    <div class="quick-subtitle">Programa 21 días</div>
+                                </div>
+                            </button>
+                            <button class="quick-btn" data-action="accion">
+                                <div class="quick-icon">⚡</div>
+                                <div class="quick-text">
+                                    <div class="quick-title">Acción Alineada</div>
+                                    <div class="quick-subtitle">Pasos inspirados</div>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Las 3 Llaves -->
+        <section class="tab-content" id="llaves">
+            <div class="container">
+                <h2 class="section-title">Las 3 Llaves Maestras</h2>
+                
+                <div class="llaves-tabs">
+                    <button class="llave-tab active" data-llave="coherencia">Llave 1: Coherencia Cardíaca</button>
+                    <button class="llave-tab" data-llave="visualizacion">Llave 2: Visualización Cuántica</button>
+                    <button class="llave-tab" data-llave="accion">Llave 3: Acción Alineada</button>
+                </div>
+
+                <!-- Coherencia Cardíaca -->
+                <div class="llave-content active" id="coherencia">
+                    <div class="llave-header">
+                        <h3>💛 Coherencia Cardíaca</h3>
+                        <p>Tu corazón genera un campo electromagnético que se extiende 2.4m alrededor de tu cuerpo</p>
+                    </div>
+                    
+                    <div class="breathing-exercise">
+                        <div class="breathing-visual">
+                            <div class="breathing-circle" id="breathingCircle">
+                                <div class="heart-icon">💛</div>
+                                <div class="breathing-text" id="breathingText">Presiona Iniciar</div>
+                            </div>
+                        </div>
+                        
+                        <div class="breathing-controls">
+                            <div class="timer-display">
+                                <span id="breathingTimer">03:00</span>
+                            </div>
+                            <div class="breathing-buttons">
+                                <button class="btn btn--primary" id="startBreathing">Iniciar Práctica</button>
+                                <button class="btn btn--outline" id="stopBreathing" disabled>Detener</button>
+                            </div>
+                        </div>
+                        
+                        <div class="gratitude-selector">
+                            <label class="form-label">¿Por qué estás agradecido hoy?</label>
+                            <select class="form-control" id="gratitudeSelect">
+                                <option value="">Selecciona...</option>
+                                <option value="salud">Mi salud y bienestar</option>
+                                <option value="familia">Mi familia y seres queridos</option>
+                                <option value="oportunidades">Las oportunidades que tengo</option>
+                                <option value="abundancia">La abundancia en mi vida</option>
+                                <option value="crecimiento">Mi crecimiento espiritual</option>
+                                <option value="otro">Otro...</option>
+                            </select>
+                        </div>
+                        
+                        <div class="session-history">
+                            <h4>Historial de Sesiones</h4>
+                            <div class="history-list" id="breathingHistory">
+                                <p class="empty-state">Aún no has completado ninguna sesión</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Visualización Cuántica -->
+                <div class="llave-content" id="visualizacion">
+                    <div class="llave-header">
+                        <h3>✨ Visualización Cuántica</h3>
+                        <p>Tu cerebro no distingue entre experiencia real e imaginada</p>
+                    </div>
+                    
+                    <div class="visualization-program">
+                        <div class="program-progress">
+                            <h4>Programa de 21 Días</h4>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="visualizationProgress"></div>
+                            </div>
+                            <span class="progress-text">Día <span id="currentDay">1</span> de 21</span>
+                        </div>
+                        
+                        <div class="visualization-form">
+                            <div class="form-group">
+                                <label class="form-label">Describe tu objetivo con todos los detalles posibles</label>
+                                <textarea class="form-control" id="objectiveDescription" rows="4" placeholder="Ve tu objetivo ya cumplido. ¿Qué ves? ¿Qué sientes? ¿Dónde estás? ¿Quién está contigo?"></textarea>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">¿Qué emociones sientes al lograrlo?</label>
+                                <div class="emotion-tags">
+                                    <button class="emotion-tag" data-emotion="gratitud">Gratitud</button>
+                                    <button class="emotion-tag" data-emotion="alegria">Alegría</button>
+                                    <button class="emotion-tag" data-emotion="paz">Paz</button>
+                                    <button class="emotion-tag" data-emotion="amor">Amor</button>
+                                    <button class="emotion-tag" data-emotion="confianza">Confianza</button>
+                                    <button class="emotion-tag" data-emotion="abundancia">Abundancia</button>
+                                </div>
+                            </div>
+                            
+                            <button class="btn btn--primary" id="saveVisualization">Guardar Visualización del Día</button>
+                        </div>
+                        
+                        <div class="visualization-gallery">
+                            <h4>Galería de Visualizaciones</h4>
+                            <div class="gallery-grid" id="visualizationGallery">
+                                <p class="empty-state">Comienza tu programa de 21 días</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Acción Alineada -->
+                <div class="llave-content" id="accion">
+                    <div class="llave-header">
+                        <h3>⚡ Acción Alineada</h3>
+                        <p>La manifestación requiere movimiento físico inspirado</p>
+                    </div>
+                    
+                    <div class="action-tracker">
+                        <div class="action-form">
+                            <div class="form-group">
+                                <label class="form-label">¿Qué acción inspirada tomarás hoy?</label>
+                                <textarea class="form-control" id="actionDescription" rows="3" placeholder="Describe la acción que surge desde tu intuición..."></textarea>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Tipo de Acción</label>
+                                <div class="action-type-selector">
+                                    <label class="radio-label">
+                                        <input type="radio" name="actionType" value="intuitiva">
+                                        <span class="radio-custom"></span>
+                                        Intuitiva (fluye naturalmente)
+                                    </label>
+                                    <label class="radio-label">
+                                        <input type="radio" name="actionType" value="forzada">
+                                        <span class="radio-custom"></span>
+                                        Forzada (me esfuerzo por hacerla)
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <button class="btn btn--primary" id="saveAction">Registrar Acción</button>
+                        </div>
+                        
+                        <div class="action-results">
+                            <h4>Seguimiento de Resultados</h4>
+                            <div class="results-list" id="actionResults">
+                                <p class="empty-state">Registra tus acciones para ver los resultados</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Práctica de Activación Completa -->
+        <section class="tab-content" id="activacion">
+            <div class="container">
+                <h2 class="section-title">Práctica de Activación Completa</h2>
+                <p class="section-subtitle">Sesión guiada paso a paso para conectar con la fuerza invisible</p>
+                
+                <div class="activation-practice">
+                    <div class="practice-steps">
+                        <div class="practice-step active" data-step="1">
+                            <div class="step-header">
+                                <div class="step-number">1</div>
+                                <h3>Activación Cardíaca</h3>
+                            </div>
+                            <div class="step-content">
+                                <p>Coloca tu mano derecha en el corazón. Respira hacia él. 5 segundos inhala, 5 segundos exhala. Siente el calor expandiéndose.</p>
+                                <div class="step-timer">
+                                    <div class="timer-circle">
+                                        <span class="timer-text" id="step1Timer">02:00</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="practice-step" data-step="2">
+                            <div class="step-header">
+                                <div class="step-number">2</div>
+                                <h3>Conexión Cuántica</h3>
+                            </div>
+                            <div class="step-content">
+                                <p>Visualiza un hilo dorado que sale de tu corazón y se conecta con el centro del universo. Siente la información fluyendo hacia ti y desde ti.</p>
+                                <div class="step-timer">
+                                    <div class="timer-circle">
+                                        <span class="timer-text" id="step2Timer">03:00</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="practice-step" data-step="3">
+                            <div class="step-header">
+                                <div class="step-number">3</div>
+                                <h3>Programación Consciente</h3>
+                            </div>
+                            <div class="step-content">
+                                <div class="declaration-text">
+                                    "Soy uno con la fuerza invisible del universo. Mi mente es un campo de posibilidades infinitas. Manifesto desde el amor y para el bien supremo."
+                                </div>
+                                <div class="step-timer">
+                                    <div class="timer-circle">
+                                        <span class="timer-text" id="step3Timer">02:00</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="practice-step" data-step="4">
+                            <div class="step-header">
+                                <div class="step-number">4</div>
+                                <h3>Anclaje Emocional</h3>
+                            </div>
+                            <div class="step-content">
+                                <p>Siente una gratitud profunda por esta conexión redescubierta, por tu poder innato, por las manifestaciones que ya vienen en camino.</p>
+                                <div class="step-timer">
+                                    <div class="timer-circle">
+                                        <span class="timer-text" id="step4Timer">02:00</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="practice-controls">
+                        <button class="btn btn--primary" id="startActivation">Iniciar Práctica Completa</button>
+                        <button class="btn btn--outline" id="pauseActivation" disabled>Pausar</button>
+                        <button class="btn btn--secondary" id="resetActivation" disabled>Reiniciar</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Laboratorio de Frecuencias -->
+        <section class="tab-content" id="frecuencias">
+            <div class="container">
+                <h2 class="section-title">Laboratorio de Frecuencias Mentales</h2>
+                
+                <div class="frequency-lab">
+                    <div class="frequency-simulator">
+                        <h3>Simulador de Estados Mentales</h3>
+                        <div class="frequency-states">
+                            <div class="frequency-state" data-frequency="gamma">
+                                <div class="frequency-name">Gamma</div>
+                                <div class="frequency-range">30-100 Hz</div>
+                                <div class="frequency-desc">Superconciencia - Acceso al campo cuántico</div>
+                            </div>
+                            <div class="frequency-state" data-frequency="beta">
+                                <div class="frequency-name">Beta</div>
+                                <div class="frequency-range">14-30 Hz</div>
+                                <div class="frequency-desc">Vigilia normal - Estado consciente</div>
+                            </div>
+                            <div class="frequency-state" data-frequency="alpha">
+                                <div class="frequency-name">Alpha</div>
+                                <div class="frequency-range">8-14 Hz</div>
+                                <div class="frequency-desc">Relajación consciente</div>
+                            </div>
+                            <div class="frequency-state" data-frequency="theta">
+                                <div class="frequency-name">Theta</div>
+                                <div class="frequency-range">4-8 Hz</div>
+                                <div class="frequency-desc">Meditación profunda</div>
+                            </div>
+                        </div>
+                        
+                        <div class="current-frequency">
+                            <h4>Estado Actual Simulado</h4>
+                            <div class="frequency-visualization">
+                                <canvas id="frequencyCanvas" width="400" height="200"></canvas>
+                            </div>
+                            <div class="frequency-info">
+                                <span id="currentFrequencyName">Beta</span> - <span id="currentFrequencyValue">20</span> Hz
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="gamma-techniques">
+                        <h3>Técnicas para Alcanzar Estado Gamma</h3>
+                        <div class="technique-cards">
+                            <div class="technique-card">
+                                <h4>Coherencia Corazón-Cerebro</h4>
+                                <p>Sincroniza tu corazón y mente a través de respiración consciente</p>
+                                <button class="btn btn--outline" data-technique="coherencia">Practicar</button>
+                            </div>
+                            <div class="technique-card">
+                                <h4>Gratitud Elevada</h4>
+                                <p>Eleva tu frecuencia vibracional con emociones de alta vibración</p>
+                                <button class="btn btn--outline" data-technique="gratitud">Practicar</button>
+                            </div>
+                            <div class="technique-card">
+                                <h4>Visualización Cuántica</h4>
+                                <p>Conecta con el campo de posibilidades infinitas</p>
+                                <button class="btn btn--outline" data-technique="visualizacion">Practicar</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Diario de Manifestaciones -->
+        <section class="tab-content" id="diario">
+            <div class="container">
+                <h2 class="section-title">Diario de Manifestaciones</h2>
+                
+                <div class="diary-tabs">
+                    <button class="diary-tab active" data-diary="sincronicidades">Sincronicidades</button>
+                    <button class="diary-tab" data-diary="manifestaciones">Manifestaciones</button>
+                    <button class="diary-tab" data-diary="patrones">Patrones</button>
+                </div>
+
+                <!-- Sincronicidades -->
+                <div class="diary-content active" id="sincronicidades">
+                    <div class="diary-form">
+                        <h3>Registro de Sincronicidades Diarias</h3>
+                        <div class="form-group">
+                            <label class="form-label">¿Qué sincronicidad experimentaste hoy?</label>
+                            <textarea class="form-control" id="synchronicityText" rows="3" placeholder="Describe la sincronicidad que viviste..."></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Nivel de Impacto</label>
+                            <div class="impact-slider">
+                                <input type="range" id="impactLevel" min="1" max="10" value="5">
+                                <div class="slider-labels">
+                                    <span>Sutil</span>
+                                    <span>Poderoso</span>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="btn btn--primary" id="saveSynchronicity">Registrar Sincronicidad</button>
+                    </div>
+                    
+                    <div class="entries-list" id="synchronicityList">
+                        <h4>Sincronicidades Registradas</h4>
+                        <p class="empty-state">Comienza a registrar tus sincronicidades</p>
+                    </div>
+                </div>
+
+                <!-- Manifestaciones -->
+                <div class="diary-content" id="manifestaciones">
+                    <div class="diary-form">
+                        <h3>Log de Manifestaciones Exitosas</h3>
+                        <div class="form-group">
+                            <label class="form-label">¿Qué se manifestó en tu vida?</label>
+                            <textarea class="form-control" id="manifestationText" rows="3" placeholder="Describe lo que se manifestó..."></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">¿Cuánto tiempo tomó manifestarse?</label>
+                            <select class="form-control" id="manifestationTime">
+                                <option value="inmediato">Inmediato (mismo día)</option>
+                                <option value="semana">1 semana</option>
+                                <option value="mes">1 mes</option>
+                                <option value="trimestre">3 meses</option>
+                                <option value="mas">Más de 3 meses</option>
+                            </select>
+                        </div>
+                        <button class="btn btn--primary" id="saveManifestation">Registrar Manifestación</button>
+                    </div>
+                    
+                    <div class="entries-list" id="manifestationList">
+                        <h4>Manifestaciones Exitosas</h4>
+                        <p class="empty-state">Registra tus manifestaciones exitosas</p>
+                    </div>
+                </div>
+
+                <!-- Patrones -->
+                <div class="diary-content" id="patrones">
+                    <div class="pattern-analysis">
+                        <h3>Análisis de Patrones Mentales</h3>
+                        <div class="pattern-charts">
+                            <div class="pattern-card">
+                                <h4>Frecuencia de Práctica</h4>
+                                <div class="chart-container" style="position: relative; height: 300px;">
+                                    <canvas id="practiceChart"></canvas>
+                                </div>
+                            </div>
+                            <div class="pattern-card">
+                                <h4>Tipos de Manifestaciones</h4>
+                                <div class="chart-container" style="position: relative; height: 300px;">
+                                    <canvas id="manifestationChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Recursos -->
+        <section class="tab-content" id="recursos">
+            <div class="container">
+                <h2 class="section-title">Recursos y Herramientas</h2>
+                
+                <div class="resources-grid">
+                    <div class="resource-section">
+                        <h3>Afirmaciones Base</h3>
+                        <div class="affirmations-list">
+                            <div class="affirmation-item">Soy uno con la fuerza invisible del universo</div>
+                            <div class="affirmation-item">Mi mente es un campo de posibilidades infinitas</div>
+                            <div class="affirmation-item">Manifesto desde el amor y para el bien supremo</div>
+                            <div class="affirmation-item">Mi corazón y mente están en perfecta coherencia</div>
+                            <div class="affirmation-item">Atraigo todo lo que necesito para mi mayor bien</div>
+                        </div>
+                    </div>
+                    
+                    <div class="resource-section">
+                        <h3>Generador de Mantras Personalizados</h3>
+                        <div class="mantra-generator">
+                            <div class="form-group">
+                                <label class="form-label">¿Qué deseas manifestar?</label>
+                                <input type="text" class="form-control" id="manifestationGoal" placeholder="Ej: abundancia, amor, salud...">
+                            </div>
+                            <button class="btn btn--primary" id="generateMantra">Generar Mantra</button>
+                            <div class="generated-mantra" id="generatedMantra"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="resource-section">
+                        <h3>Técnicas de Reprogramación</h3>
+                        <div class="technique-list">
+                            <div class="technique-item">
+                                <h4>Respiración 5-5</h4>
+                                <p>5 segundos inhalando, 5 segundos exhalando para alcanzar coherencia cardíaca</p>
+                            </div>
+                            <div class="technique-item">
+                                <h4>Visualización Detallada</h4>
+                                <p>Imagina tu objetivo cumplido con todos los detalles sensoriales posibles</p>
+                            </div>
+                            <div class="technique-item">
+                                <h4>Anclaje Emocional</h4>
+                                <p>Conecta emociones elevadas con tus visualizaciones para acelerar la manifestación</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="resource-section">
+                        <h3>Enlaces al Video Original</h3>
+                        <div class="video-link">
+                            <a href="https://youtu.be/U3HDvlul9PI" target="_blank" class="btn btn--primary">
+                                Ver "La Fuerza Invisible que Dirige tu Vida"
+                            </a>
+                            <p>Vuelve al video original para profundizar en las enseñanzas</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Notifications -->
+    <div id="notifications" class="notifications-container"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
